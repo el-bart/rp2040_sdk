@@ -1,6 +1,8 @@
 # release notes
 
 ## dev
+* SDK bumped to 2.3.1
+* SDK OS bumped to Debian:13
 * added python lib for calculating GATT files for BTLE profiles
 * added `RP2040_SDK_VERBOSE_BUILD` to force ferbose output from building docker image
 
