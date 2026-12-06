@@ -22,30 +22,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
   libstdc++-arm-none-eabi-newlib \
   pkg-config
 
-# build and install OpenOCD for RP2040
+# since Debian:13 distro's openocd supports rp2040 out of the box
 RUN apt-get update && apt-get install -y --no-install-recommends \
-  automake \
-  autoconf \
-  build-essential \
-  texinfo \
-  libtool \
-  libftdi-dev \
-  libusb-1.0-0-dev
-# OPENOCD_VERSION must be taken from branch 'rp2040...' family!
-ENV OPENOCD_VERSION=4d87f6dcae77d3cbcd8ac3f7dc887adf46ffa504
-ENV OPENOCD_PATH=/opt/pico/openocd
-RUN mkdir -p "$(dirname "$OPENOCD_PATH")" && \
-    git clone \
-          --branch "rp2040-v0.12.0" \
-          "https://github.com/raspberrypi/openocd.git" \
-          "$OPENOCD_PATH" \
-          && \
-    cd "$OPENOCD_PATH" && \
-    git reset --hard "$OPENOCD_VERSION" && \
-    ./bootstrap && \
-    ./configure --enable-ftdi --enable-sysfsgpio --enable-bcm2835gpio --enable-picoprobe && \
-    make -j$(nproc) && \
-    make install
+  openocd
 
 # install RP2040 Pico SDK
 ENV PICO_SDK_PATH=/opt/pico/pico-sdk
